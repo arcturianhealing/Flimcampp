@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Film Camp — Young Filmmakers Learn, Create & Shine</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* modern minimal utility */
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-sm {
+      padding: 64px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f5f5f5;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      color: #2c2c2c;
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      background: #000;
+      color: #fff;
+      border: 1px solid #000;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #000;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background: #f5f5f5;
+      border-color: #aaa;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #222;
+      color: white;
+    }
+
+    /* grid & cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+      border: 1px solid #f0f0f0;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-content p {
+      color: #4a4a4a;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .link-arrow {
+      font-weight: 600;
+      text-decoration: none;
+      color: #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      border-bottom: 1.5px solid transparent;
+      transition: 0.2s;
+    }
+
+    .link-arrow:hover {
+      border-bottom-color: #000;
+      gap: 10px;
+    }
+
+    /* categories chips */
+    .categories-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 16px;
+    }
+
+    .cat-chip {
+      background: #f5f5f5;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #111;
+      transition: all 0.2s;
+    }
+
+    .cat-chip:hover {
+      background: #000;
+      color: white;
+    }
+
+    /* map & location row */
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+
+    .location-card {
+      background: #fafafa;
+      border-radius: 28px;
+      padding: 20px;
+      border: 1px solid #eee;
+    }
+
+    .location-card iframe {
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      border: 0;
+      margin: 16px 0;
+    }
+
+    .book-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #000;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .contact-info {
+      background: #fafaf9;
+      padding: 40px;
+      border-radius: 32px;
+      margin-top: 40px;
+    }
+
+    .social-links a {
+      font-size: 1.4rem;
+      text-decoration: none;
+      margin-right: 24px;
+      color: #1a1a1a;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+    }
+
+    .social-links a:hover {
+      border-bottom-color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid #eee;
+      color: #5a5a5a;
+      font-size: 0.9rem;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: none;
+      border-top: 1px solid #ececec;
+    }
+
+    @media (max-width: 680px) {
+      .section { padding: 56px 0; }
+      .contact-info { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero section -->
+<section class="section">
+  <div class="container">
+    <div class="badge">🎬 hands-on filmmaking for ages 7–14</div>
+    <h1>Lights, Camera,<br>Action: Film Camp</h1>
+    <p class="lead">Where young filmmakers write, direct, act, and edit their own movies — building confidence, creativity, and real-world storytelling skills.</p>
+    <div class="btn-group">
+      <a href="https://film.camp/enrollment" class="btn" target="_blank">🎟️ Reserve your spot</a>
+      <a href="https://film.camp/showcase" class="btn-outline btn" target="_blank">🎥 Watch student films</a>
+      <a href="#contact" class="btn-outline btn">📬 Contact us</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 featured images gallery (minimal cards) -->
+<section class="section-sm">
+  <div class="container">
+    <h2>Capture the moment</h2>
+    <div class="grid-3">
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7dd89888d584dc6e7c712_DRAMA-p-1080.avif" alt="drama scene"><div class="card-content"><h3>On-set energy</h3><p>Students bring characters to life</p></div></div>
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7d4bddd2c9090c027f614_SCI-FI_JPEG-p-1080.avif" alt="sci-fi production"><div class="card-content"><h3>Sci-fi & imagination</h3><p>Creative world-building</p></div></div>
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7d5277974f8a933c56108_Untitled%20design%20(6)-p-1080.avif" alt="directing"><div class="card-content"><h3>Director's chair</h3><p>Lead your own vision</p></div></div>
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7d7602378bc60f14faf7b_Copy%20of%20Copy%20of%20WORKOUTS-p-1080.avif" alt="collaboration"><div class="card-content"><h3>Teamwork & lights</h3><p>Collaborative film magic</p></div></div>
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7d79210ab90a96900511e_Copy%20of%20WORKOUTS%20(1)-p-1080.avif" alt="editing"><div class="card-content"><h3>Editing suite</h3><p>Post-production skills</p></div></div>
+      <div class="card"><img class="card-img" src="https://cdn.prod.website-files.com/67d30a467f2b0899aa3d5ecc/67e7d79210ab90a96900511e_Copy%20of%20WORKOUTS%20(1)-p-1080.avif" alt="final cut"><div class="card-content"><h3>Screening day</h3><p>Celebrate on big screen</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Article + embedded keyword links (all categories & pages inside the article) -->
+<section class="section">
+  <div class="container">
+    <h2>Lights, Camera, Action: Why Film Camp Is the Perfect Place for Young Filmmakers to Learn, Create, and Shine</h2>
+    <p style="margin-top: 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #666;">📖 Full feature story</p>
+    <div style="margin-top: 32px; font-size: 1.05rem; line-height: 1.65; color: #1f1f1f;">
+      <p><strong>Every great filmmaker starts with a story.</strong> For children and teens who dream of creating movies, directing scenes, acting on camera, or editing their own productions, finding the right environment to learn these skills can make all the difference. That's exactly what <a href="https://film.camp/" target="_blank">Film Camp</a> provides—a hands-on filmmaking experience designed to inspire creativity, build confidence, and teach real-world storytelling skills.</p><br>
+      <p>Unlike traditional camps that focus on a single activity, Film Camp combines creativity, technology, teamwork, and artistic expression into one exciting experience. Students become writers, directors, cinematographers, actors, editors, and producers as they work together to create original films from concept to completion.</p><br>
+      <p>Whether attending <a href="https://film.camp/film-classes/austin" target="_blank">Weekend Film Classes</a> (Austin, <a href="https://film.camp/film-classes/los-angeles" target="_blank">Los Angeles</a>, <a href="https://film.camp/film-classes/san-francisco" target="_blank">San Francisco</a>), joining immersive <a href="https://film.camp/summer-camps-austin" target="_blank">Summer Camps</a> or specialized <a href="https://film.camp/thanksgiving-camps-austin" target="_blank">Thanksgiving Camps</a>, young filmmakers gain valuable skills while having fun.</p><br>
+      <p><strong>Why Filmmaking Is One of the Most Valuable Creative Activities for Kids</strong> — Filmmaking teaches creative thinking, communication, collaboration, leadership, problem-solving, public speaking, storytelling, and digital media literacy. These skills help children become confident both inside and outside the classroom.</p><br>
+      <p><strong><a href="https://film.camp/film-classes/austin" target="_blank">Austin Film Classes</a></strong> gives young creators access to a supportive environment in one of America's most artistic cities. <strong><a href="https://film.camp/film-classes/los-angeles" target="_blank">Los Angeles Film Classes</a></strong> introduce students to professional concepts in the capital of entertainment. Meanwhile, <strong><a href="https://film.camp/film-classes/san-francisco" target="_blank">San Francisco Film Classes</a></strong> combine creativity with tech-forward innovation.</p><br>
+      <p><strong>Summer Camps: The Complete Filmmaking Experience</strong> — <a href="https://film.camp/summer-camps-austin" target="_blank">Austin Summer Film Camp</a> offers hands-on projects, the <a href="https://film.camp/summer-camps-los-angeles" target="_blank">Los Angeles Summer Film Camp</a> delivers Hollywood-inspired production, and <a href="https://film.camp/summer-camps-san-francisco" target="_blank">San Francisco Summer Film Camp</a> emphasizes digital storytelling.</p><br>
+      <p><strong>Thanksgiving Camps</strong> provide creative learning during school breaks: <a href="https://film.camp/thanksgiving-camps-austin" target="_blank">Austin Thanksgiving Camp</a>, <a href="https://film.camp/thanksgiving-camps-los-angeles" target="_blank">Los Angeles Thanksgiving Camp</a>, and <a href="https://film.camp/thanksgiving-camps-san-francisco" target="_blank">San Francisco Thanksgiving Camp</a>. Plus don't miss <a href="https://film.camp/spring-break-camp-los-angeles" target="_blank">Spring Break Camp Los Angeles</a>!</p><br>
+      <p><strong>What makes Film Camp special:</strong> students gain confidence, communication skills, creative problem-solving, teamwork, leadership, technical media skills, lasting friendships, and a sense of accomplishment. For many, it becomes the place where they discover a lifelong passion.</p><br>
+      <p>Parents appreciate safe, professional instruction, real filmmaking experience, and positive social interaction. Instead of passive screen time, students actively create content. <strong><a href="https://film.camp/about" target="_blank">Learn more about our approach →</a></strong></p>
+    </div>
+
+    <!-- Category links row (bold embedded) -->
+    <div class="categories-cloud">
+      <a href="https://film.camp/film-classes/austin" class="cat-chip">Austin Film Classes</a>
+      <a href="https://film.camp/film-classes/los-angeles" class="cat-chip">Los Angeles Film Classes</a>
+      <a href="https://film.camp/film-classes/san-francisco" class="cat-chip">San Francisco Film Classes</a>
+      <a href="https://film.camp/summer-camps-austin" class="cat-chip">Austin Summer Film Camp</a>
+      <a href="https://film.camp/summer-camps-los-angeles" class="cat-chip">Los Angeles Summer Film Camp</a>
+      <a href="https://film.camp/summer-camps-san-francisco" class="cat-chip">San Francisco Summer Film Camp</a>
+      <a href="https://film.camp/thanksgiving-camps-austin" class="cat-chip">Austin Thanksgiving Camp</a>
+      <a href="https://film.camp/thanksgiving-camps-los-angeles" class="cat-chip">Los Angeles Thanksgiving Camp</a>
+      <a href="https://film.camp/thanksgiving-camps-san-francisco" class="cat-chip">San Francisco Thanksgiving Camp</a>
+      <a href="https://film.camp/spring-break-camp-los-angeles" class="cat-chip">Spring Break Camp LA</a>
+    </div>
+    <div style="margin-top: 32px;">
+      <a href="https://film.camp/showcase" class="link-arrow" target="_blank">🎬 Student showcase →</a>&nbsp;&nbsp;&nbsp;
+      <a href="https://film.camp/enrollment" class="link-arrow" target="_blank">📋 Enrollment →</a>&nbsp;&nbsp;&nbsp;
+      <a href="https://film.camp/about" class="link-arrow" target="_blank">📖 About Film Camp →</a>&nbsp;&nbsp;&nbsp;
+      <a href="https://film.camp/contact-us" class="link-arrow" target="_blank">💬 Contact us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION CARDS with embedded maps & book links (spring break) -->
+<section class="section">
+  <div class="container">
+    <h2>Our filmmaking hubs</h2>
+    <p class="lead" style="margin-bottom: 0;">Hands-on classes, camps and workshops in three creative cities.</p>
+    <div class="locations-grid">
+      <!-- Austin -->
+      <div class="location-card">
+        <h3>🎥 Austin, Texas</h3>
+        <p>5900 Balcones Drive, Suite 100, Austin, TX 78731</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3442.185173505312!2d-97.781025!3d30.3740993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e94f7e2e2cbd941%3A0xc053482077f8eb1a!2sFilm%20Camp!5e0!3m2!1sen!2sbd!4v1780223246216!5m2!1sen!2sbd" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://film.camp/spring-break-camp-austin" class="book-link" target="_blank">📌 Book Now ➜ Spring Break Camp Austin</a>
+      </div>
+      <!-- Los Angeles -->
+      <div class="location-card">
+        <h3>🎬 Los Angeles, CA</h3>
+        <p>Los Angeles area (see map)</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3302.7551259439288!2d-118.2587025!3d34.1270182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x25285ebdbf27c9b7%3A0xa6a09394b694d9cf!2sFilm%20Camp!5e0!3m2!1sen!2sbd!4v1780223265193!5m2!1sen!2sbd" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://film.camp/spring-break-camp-los-angeles" class="book-link" target="_blank">🎞️ Book Now ➜ Spring Break Camp LA</a>
+      </div>
+      <!-- San Francisco -->
+      <div class="location-card">
+        <h3>🌉 San Francisco, CA</h3>
+        <p>Bay Area creative hub</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.287092336586!2d-122.4318139!3d37.80674390000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ae297aff407bd%3A0x3d1c591cb9a37501!2sFilm%20Camp!5e0!3m2!1sen!2sbd!4v1780223295243!5m2!1sen!2sbd" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://film.camp/spring-break-camp-san-francisco" class="book-link" target="_blank">📽️ Book Now ➜ Spring Break Camp SF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact section + map embed + address & socials -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-info">
+      <h2 style="margin-bottom: 8px;">Let’s create together</h2>
+      <p style="margin-bottom: 28px;">Have questions? Reach out — we’d love to hear from you.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;">
+        <div>
+          <h3>📍 Address</h3>
+          <p style="margin-top: 12px;">5900 Balcones Drive, Suite 100,<br>Austin, TX 78731</p>
+          <p>✉️ <a href="mailto:hello@film.camp" style="color:#000; font-weight:500;">hello@film.camp</a><br>📞 <a href="tel:+13234715941" style="color:#000;">(323) 471-5941</a></p>
+        </div>
+        <div>
+          <h3>🌐 Social & news</h3>
+          <div class="social-links" style="margin-top: 12px;">
+            <a href="https://www.facebook.com/filmcamps" target="_blank">Facebook</a>
+            <a href="https://www.youtube.com/@film_camp" target="_blank">YouTube</a>
+            <a href="https://www.instagram.com/filmcamp.us" target="_blank">Instagram</a>
+          </div>
+          <div style="margin-top: 24px;">
+            <a href="https://film.camp/" target="_blank" class="link-arrow">film.camp homepage →</a>
+          </div>
+        </div>
+        <div>
+          <h3>📬 Quick links</h3>
+          <ul style="list-style: none; margin-top: 12px;">
+            <li><a href="https://film.camp/enrollment" target="_blank" style="color:#111;">Enrollment</a></li>
+            <li><a href="https://film.camp/about" target="_blank" style="color:#111;">About us</a></li>
+            <li><a href="https://film.camp/contact-us" target="_blank" style="color:#111;">Contact page</a></li>
+            <li><a href="https://film.camp/showcase" target="_blank" style="color:#111;">Showcase</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div style="text-align: center; margin-top: 12px;">
+        <p style="font-size: 0.85rem;">📸 Follow <strong>@filmcamp.us</strong> for behind the scenes & camp updates.</p>
+      </div>
+    </div>
+    <!-- extra mini map of main studio (austin) for reference optional -->
+    
+  </div>
+</section>
+
+<!-- CTA / enrollment final call -->
+<section class="section-sm">
+  <div class="container" style="text-align: center; background: #fdfdf5; border-radius: 48px; padding: 48px 24px;">
+    <h2>Start your child's filmmaking journey</h2>
+    <p class="lead" style="margin: 16px auto;">From Weekend Classes to Summer & Thanksgiving Camps — secure a spot today.</p>
+    <div class="btn-group" style="justify-content: center;">
+      <a href="https://film.camp/enrollment" class="btn" target="_blank">🎬 Reserve Your Spot Now</a>
+      <a href="https://film.camp/film-classes/austin" class="btn-outline btn" target="_blank">Explore Programs →</a>
+      <a href="https://film.camp/contact-us" class="btn-outline btn" target="_blank">Find a Camp Near You</a>
+    </div>
+    <p style="margin-top: 32px; font-size: 0.85rem;">⭐ Weekend Film Classes | Summer Camps | Thanksgiving Camps | Spring Break | Austin · LA · SF</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Film Camp — inspire young storytellers. All rights reserved.<br>
+    <a href="https://film.camp/" style="color:#111;">film.camp</a> | hello@film.camp | (323) 471-5941</p>
+  </div>
+</footer>
+
+</body>
+</html>
